@@ -9,8 +9,26 @@ A decision tool and annual guide that tells an Indian freelancer exactly which G
 | **Market** | India |
 | **Tier** | **1 — re-scoped, not cancelled** |
 | **Portfolio score** | **81 / 100 — demand re-confirmed, supply gap downgraded** |
-| **Price** | ₹349 Kindle · ₹1,999 filing toolkit direct · ₹999/yr update |
-| **Status** | **Re-scoped 2026-12-08:** ship the **decision tool first**, book second. Free CA-authored guides already explain the rules; the paid product must produce the reader's specific answer and execute it. |
+| **Price** | Free checker · ₹499 launch toolkit (₹999 regular) · annual edition later |
+| **Status** | **v1 shipped 2026-12-08.** Live decision checker, paid toolkit, order flow and launch kit are in this repo. |
+
+## Live product
+
+**https://freelancer-tax-check.sandboxes.club**
+
+Free 9-question checker. Captures leads and orders in the site database. No signup to see the result.
+
+## What is built
+
+| Asset | File | Status |
+|---|---|---|
+| Decision checker (9 questions, source-linked result) | [`site/index.html`](site/index.html) | Live |
+| Lead + order capture | [`site/freepi.json`](site/freepi.json) | Live |
+| Paid toolkit (6 decisions, 12 checklists, 3 invoices, advance tax, 8 CA emails) | [`toolkit/freelancer-tax-toolkit.html`](toolkit/freelancer-tax-toolkit.html) | Done |
+| Expense tracker | [`toolkit/expense-tracker.csv`](toolkit/expense-tracker.csv) | Done |
+| 7-day launch plan | [`launch/README.md`](launch/README.md) | Done |
+| Post and DM copy | [`launch/posts.md`](launch/posts.md) | Done |
+| Payment, delivery and follow-up emails | [`launch/delivery.md`](launch/delivery.md) | Done |
 
 ## The problem
 
@@ -27,15 +45,19 @@ A free decision checker, a ₹1,999 filing toolkit and an annually re-issued edi
 | Path | Purpose |
 |---|---|
 | [`PLAYBOOK.md`](PLAYBOOK.md) | Full product playbook and validation gates |
+| [`site/`](site/) | The live decision checker and database schema |
+| [`toolkit/`](toolkit/) | The paid deliverables |
+| [`launch/`](launch/) | 7-day sales plan, post copy, delivery emails |
 | `research/` | Source corpus, competitor notes, interviews, search data |
 | `drafts/` | Manuscript and chapter drafts |
 | `assets/` | Covers, sales copy, screenshots, pricing sheets |
-| `toolkit/freelancer-ai-toolkit/` | Built lead magnet: 30 prompts and 6 workflows for the freelance audience |
 
 
 ## Next action
 
-Re-scoped: ship the free decision checker first, the book second. Free CA-authored guides already explain the rules; the paid product must produce the reader's specific answer.
+Sell it. Open [`launch/README.md`](launch/README.md) and run Day 0 today: publish, create the ₹499 payment link, test your own order end to end, then post Day 1.
+
+Gate: 3–6 sales in the first 7 days. Fewer, and the message or channel is wrong — not the product.
 
 ## Evidence legend
 
