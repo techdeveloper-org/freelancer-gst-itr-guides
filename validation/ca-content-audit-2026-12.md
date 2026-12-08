@@ -66,3 +66,28 @@ Before publishing any new tax page:
 2. Check the claim against the primary statute or the official ITR manual.
 3. If the two disagree, prefer the statute and document the deviation here.
 4. Update the page's "verified" month and the site's `sitemap.xml` lastmod.
+
+---
+
+## Questionnaire audit (same date)
+
+The checker was re-read against the same CA-suite references. Four gaps were found and fixed.
+
+| Gap | Why it mattered | Fix |
+|---|---|---|
+| **Total income above ₹50 lakh** was never asked | ITR-4 is capped at ₹50 lakh total income; the tool only looked at receipts | New "disqualifiers" question covers total income above ₹50 lakh |
+| **Director / unlisted shares / deferred ESOP / agricultural income above ₹5,000** were not asked | Each disqualifies ITR-4 independently | Added to the same disqualifiers question |
+| **E-commerce operator sales** were not asked | Section 24 can make GST registration compulsory below ₹20 lakh | Added as a GST-status option; it now forces the "mandatory" branch |
+| **`gstReg` answer was collected but never used** | The LUT advice ignored whether the reader was already registered | LUT card now branches: registered → file LUT; above threshold → register then LUT; below threshold → keep FIRC |
+
+Additional logic changes:
+
+- **Non-resident / non-individual early exit.** The tool now returns an out-of-scope result instead of computing GST and 44ADA cards for an HUF, LLP or NRI.
+- **Expenses vs deemed profit.** If the reader says their real expenses are large and 44ADA applies, a new card explains that 44ADA taxes 50% regardless and regular books may be lower.
+- **44AD note.** For a profession outside the 44ADA list, the result now mentions 44AD's own limits and its five-year lock-in on opting out.
+- **Cash note.** The questionnaire now states that a non-account-payee cheque or bank draft is treated as cash.
+- **Question count.** The flow is now 10 questions, and every "nine questions" string on the site was updated.
+
+Files changed: `site/assets/checker.js`, `site/checker.html`, `site/index.html`, `site/guides.html`, `site/about.html`.
+
+Still missing, and worth adding next: a dedicated **TDS u/s 194J and 26AS reconciliation** guide. It is referenced in the result and checklist but has no page of its own.
