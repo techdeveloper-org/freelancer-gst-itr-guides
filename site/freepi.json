@@ -3,11 +3,42 @@
   "collections": {
     "leads": {
       "rule": "private-inbox",
-      "fields": ["email", "source", "answers", "page"]
+      "fields": [
+        "email",
+        "source",
+        "answers",
+        "page"
+      ]
     },
     "orders": {
       "rule": "private-inbox",
-      "fields": ["name", "email", "phone", "gstin", "answers", "product", "price", "utr", "status"]
+      "fields": [
+        "name",
+        "email",
+        "phone",
+        "gstin",
+        "answers",
+        "product",
+        "price",
+        "utr",
+        "status"
+      ]
+    },
+    "messages": {
+      "rule": "private-inbox",
+      "fields": [
+        "name",
+        "email",
+        "message"
+      ]
+    },
+    "events": {
+      "rule": "private-inbox",
+      "fields": [
+        "name",
+        "page",
+        "value"
+      ]
     }
   }
 }

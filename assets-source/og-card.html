@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{
+    width:1200px;height:630px;overflow:hidden;
+    background:
+      radial-gradient(900px 600px at 86% -20%,rgba(201,169,106,.22),transparent 60%),
+      radial-gradient(760px 520px at 0% 110%,rgba(30,122,90,.30),transparent 62%),
+      #080D0B;
+    color:#EDE7D8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    position:relative;
+  }
+  .grid{position:absolute;inset:0;opacity:.55;
+    background-image:linear-gradient(rgba(245,240,228,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(245,240,228,.05) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(800px 560px at 40% 0%,#000 10%,transparent 80%);}
+  .wrap{position:relative;z-index:2;padding:64px 72px;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:14px;font-weight:600;font-size:20px;letter-spacing:-.01em}
+  .mark{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#E4C98C,#C9A96A);color:#1A1408;font:700 17px/1 Georgia,serif}
+  .eyebrow{font:600 13px/1 sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C9A96A;margin-bottom:22px}
+  h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:76px;line-height:.98;letter-spacing:-.035em;max-width:14em}
+  h1 em{font-style:italic;color:#E4C98C}
+  p{font-size:22px;line-height:1.45;color:rgba(237,231,216,.66);max-width:32em;margin-top:24px}
+  .foot{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(245,240,228,.14);padding-top:22px}
+  .pills{display:flex;gap:10px}
+  .pill{font:600 13px/1 sans-serif;letter-spacing:.04em;border:1px solid rgba(245,240,228,.2);border-radius:999px;padding:9px 14px;color:rgba(237,231,216,.72)}
+  .url{font:600 15px/1 sans-serif;color:#C9A96A;letter-spacing:.02em}
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="wrap">
+    <div class="brand"><span class="mark">FT</span> Freelancer Tax Check</div>
+    <div>
+      <div class="eyebrow">For Indian freelancers · AY 2026–27</div>
+      <h1>Know your tax path <em>before</em> you file.</h1>
+      <p>Nine questions. One clear answer on GST registration, 44ADA, your ITR form and the documents to keep.</p>
+    </div>
+    <div class="foot">
+      <div class="pills"><span class="pill">Free</span><span class="pill">No signup</span><span class="pill">Sources dated</span></div>
+      <div class="url">freelancer-tax-check.sandboxes.club</div>
+    </div>
+  </div>
+</body>
+</html>

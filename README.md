@@ -24,6 +24,10 @@ Free 9-question checker. Captures leads and orders in the site database. No sign
 |---|---|---|
 | Decision checker (9 questions, source-linked result) | [`site/index.html`](site/index.html) | Live |
 | Lead + order capture | [`site/freepi.json`](site/freepi.json) | Live |
+| Multi-page site: home, checker, guides hub, 5 SEO guides, checklist, toolkit, about | [`site/`](site/) | Live |
+| Technical SEO: canonicals, sitemap, robots, llms.txt, JSON-LD (Article, FAQPage, BreadcrumbList, Product, HowTo, Organization, Person) | [`site/`](site/) | Done |
+| SEO and marketing plan: keyword map, content calendar, link building, AEO/GEO, CRO | [`launch/seo-marketing-plan.md`](launch/seo-marketing-plan.md) | Done |
+| OG card and favicon source (not published — see note) | [`assets-source/`](assets-source/) | Repo only |
 | Paid toolkit (6 decisions, 12 checklists, 3 invoices, advance tax, 8 CA emails) | [`toolkit/freelancer-tax-toolkit.html`](toolkit/freelancer-tax-toolkit.html) | Done |
 | Expense tracker | [`toolkit/expense-tracker.csv`](toolkit/expense-tracker.csv) | Done |
 | 7-day launch plan | [`launch/README.md`](launch/README.md) | Done |

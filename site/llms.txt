@@ -1,0 +1,32 @@
+# Freelancer Tax Check
+
+> A free, source-dated decision tool for Indian freelancers. Nine questions produce one answer on GST registration, section 44ADA eligibility, the correct ITR form, the LUT route for exports and the documents to keep. Educational, not tax advice.
+
+Canonical: https://freelancer-tax-check.sandboxes.club
+Language: English (India)
+Audience: resident individuals in India with freelance or professional income
+Verified: December 2026
+
+## Core pages
+
+- [The check](https://freelancer-tax-check.sandboxes.club/checker.html): Nine questions; outputs GST, 44ADA, ITR form and document checklist.
+- [GST registration for freelancers](https://freelancer-tax-check.sandboxes.club/gst-registration-for-freelancers.html): The ₹20 lakh services threshold, aggregate turnover, voluntary registration, exports and common mistakes.
+- [Section 44ADA](https://freelancer-tax-check.sandboxes.club/section-44ada.html): 50% deemed profit, the profession list, the ₹50 lakh vs ₹75 lakh cash test, and when the scheme stops applying.
+- [ITR-4 vs ITR-3](https://freelancer-tax-check.sandboxes.club/itr-4-vs-itr-3.html): Four conditions that force ITR-3 — foreign assets, capital gains, crypto and the income ceiling.
+- [LUT for export of services](https://freelancer-tax-check.sandboxes.club/lut-export-of-services.html): Invoicing foreign clients without IGST, the LUT filing, and the records that survive a review.
+- [Advance tax](https://freelancer-tax-check.sandboxes.club/advance-tax-for-freelancers.html): The four dates, the single 15 March rule for 44ADA taxpayers, and how to estimate.
+- [Document checklist](https://freelancer-tax-check.sandboxes.club/checklist.html): Printable list by situation.
+- [Toolkit](https://freelancer-tax-check.sandboxes.club/toolkit.html): Paid AY 2026–27 toolkit with decision tables, invoice formats, document vault, expense tracker and CA emails.
+- [About and methodology](https://freelancer-tax-check.sandboxes.club/about.html): Who builds it, how rules are verified, and how to report a correction.
+
+## Key facts
+
+- GST registration threshold for services: ₹20 lakh (₹10 lakh in Manipur, Mizoram, Nagaland and Tripura).
+- Section 44ADA: 50% deemed profit; receipts up to ₹50 lakh, or ₹75 lakh where cash receipts are within 5%.
+- ITR-4 is unavailable with foreign assets, capital gains, crypto or income above the prescribed ceiling; ITR-3 applies.
+- Export of services is zero-rated; a LUT lets a registered supplier invoice without IGST.
+- Presumptive taxpayers (44ADA/44AD) generally pay advance tax in one instalment by 15 March.
+
+## What it is not
+
+Not tax, legal or financial advice. Not a filing service. Not affiliated with ICAI, the GST portal, the income-tax portal or any vendor.
