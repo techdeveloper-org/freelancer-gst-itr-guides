@@ -14,7 +14,7 @@ A decision tool and annual guide that tells an Indian freelancer exactly which G
 
 ## The problem
 
-A decision tool and annual guide that tells an Indian freelancer exactly which GST, ITR and 44ADA path applies to them — then gives them the templates to execute it.
+Explanations are free and current. The expensive part is deciding which of five conflicting guides applies to your situation, then executing it without paying a CA a five-figure annual fee.
 
 The long version — demand evidence, buyer, competitive read, unit economics, moat and go-to-market — is in [`PLAYBOOK.md`](PLAYBOOK.md).
 
