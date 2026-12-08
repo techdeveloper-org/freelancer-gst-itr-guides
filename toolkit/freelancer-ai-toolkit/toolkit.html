@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Indian Freelancer's AI Toolkit — 30 Prompts, 6 Workflows</title>
+<style>
+  :root{
+    --ink:#12100e; --muted:#5c574f; --line:#e2ddd4; --bg:#fbf9f4;
+    --accent:#c2410c; --accent-soft:#fff1e8; --code:#f3efe7; --ok:#166534;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:17px/1.65 ui-serif, Georgia, "Times New Roman", serif;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 28px}
+  h1,h2,h3,h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.15;letter-spacing:-.02em}
+  h1{font-size:clamp(34px,6vw,54px);margin:0 0 18px}
+  h2{font-size:clamp(26px,4vw,36px);margin:0 0 14px}
+  h3{font-size:21px;margin:0 0 10px}
+  h4{font-size:15px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 8px}
+  p{margin:0 0 16px}
+  a{color:var(--accent)}
+  .cover{padding:88px 0 56px;border-bottom:1px solid var(--line)}
+  .kicker{font:600 12px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+  .lede{font-size:20px;color:var(--muted);max-width:36em}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .pill{font:600 12px/1 ui-sans-serif,system-ui,sans-serif;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted)}
+  .rule{margin:56px 0 0;border:0;border-top:1px solid var(--line)}
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin-bottom:6px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .wf-head{display:flex;align-items:baseline;gap:12px;margin:0 0 6px}
+  .wf-num{font:700 13px/1 ui-sans-serif,system-ui,sans-serif;color:var(--accent);letter-spacing:.08em}
+  .wf-out{color:var(--muted);margin:0 0 26px}
+  .prompt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 18px;break-inside:avoid}
+  .prompt h3{font-size:18px;margin:0 0 4px}
+  .use{font-size:14px;color:var(--muted);margin:0 0 14px;font-family:ui-sans-serif,system-ui,sans-serif}
+  .label{font:700 11px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+  pre{
+    background:var(--code);border:1px solid var(--line);border-radius:10px;
+    padding:16px;overflow-x:auto;margin:0 0 14px;
+    font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .check{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 16px;margin:0;font:14px/1.55 ui-sans-serif,system-ui,sans-serif}
+  .check b{color:var(--accent)}
+  .callout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:18px 22px;margin:0 0 18px}
+  .callout p:last-child{margin:0}
+  ol.steps{padding-left:22px;margin:0 0 16px}
+  ol.steps li{margin-bottom:9px}
+  table{width:100%;border-collapse:collapse;font:15px/1.5 ui-sans-serif,system-ui,sans-serif;margin:0 0 16px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .toc{columns:2;column-gap:32px;font-family:ui-sans-serif,system-ui,sans-serif;font-size:15px}
+  .toc a{display:block;padding:5px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+  .toc a:hover{color:var(--accent)}
+  footer{padding:44px 0 70px;color:var(--muted);font-size:14px}
+  .small{font-size:14px;color:var(--muted)}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}.toc{columns:1}}
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .noprint{display:none!important}
+    section{padding:24px 0;break-inside:avoid}
+    .cover{padding:0 0 24px}
+    .prompt,.card{break-inside:avoid;box-shadow:none}
+    pre{font-size:9pt}
+    a{color:#000;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cover">
+    <div class="kicker">For Indian freelancers · 2026 edition</div>
+    <h1>The Indian Freelancer's AI&nbsp;Toolkit</h1>
+    <p class="lede">30 tested prompts and 6 workflows that take the admin work off your plate — proposals, scope creep, invoices, follow-ups, onboarding, and the money paperwork. Copy, paste, edit, send.</p>
+    <div class="meta">
+      <span class="pill">30 prompts</span>
+      <span class="pill">6 workflows</span>
+      <span class="pill">No tax or legal advice</span>
+      <span class="pill">Works with ChatGPT, Claude, Gemini</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>How to use this</h2>
+    <p>This is not a book to read once. It is a set of scripts you keep next to your browser. Every prompt is written to be pasted into ChatGPT, Claude or Gemini, edited where the square brackets are, and sent with 30 seconds of human judgement.</p>
+    <ol class="steps">
+      <li><b>Pick the workflow you hate most.</b> For most freelancers that is invoices and follow-ups — start there.</li>
+      <li><b>Fill every [BRACKET].</b> A prompt with a placeholder left in produces generic slop.</li>
+      <li><b>Read the output once before sending.</b> The model does not know your client. You do.</li>
+      <li><b>Keep what worked.</b> Save the edited version. By month two you will have your own private library.</li>
+    </ol>
+    <div class="callout">
+      <p><b>The one rule that matters:</b> never send an AI draft to a client without reading it out loud. Anything that sounds like a template gets treated like a template — and templates do not get paid.</p>
+    </div>
+    <div class="toc">
+      <a href="#wf1">1 · The Proposal That Closes</a>
+      <a href="#wf2">2 · Scope Creep Defence</a>
+      <a href="#wf3">3 · Invoices &amp; Follow-ups</a>
+      <a href="#wf4">4 · Raising Your Rate</a>
+      <a href="#wf5">5 · Client Onboarding</a>
+      <a href="#wf6">6 · The Money Paperwork</a>
+      <a href="#appendix">Appendix · Making any prompt better</a>
+    </div>
+  </section>
+
+  <section id="wf1">
+    <div class="wf-head"><span class="wf-num">WORKFLOW 01</span></div>
+    <h2>The Proposal That Closes</h2>
+    <p class="wf-out">Outcome: a proposal in your voice, sent within an hour of the call, with three price options instead of one.</p>
+
+    <div class="prompt">
+      <h3>1.1 — Discovery notes to first draft</h3>
+      <p class="use">Use right after a discovery call. Paste your messy notes; get a structured proposal skeleton.</p>
+      <p class="label">Paste this</p>
+      <pre>You are helping an independent freelancer in India write a client proposal.
+
+Here are my raw notes from the discovery call:
+[PASTE ALL NOTES — messy is fine]
+
+Client: [CLIENT NAME AND WHAT THEY DO]
+My service: [WHAT YOU DO]
+My rate: [RATE / RANGE]
+
+Write a proposal with these sections, in this order:
+1. What I understood about the problem (max 120 words, in their words, no jargon)
+2. What success looks like in 90 days, as 3 measurable outcomes
+3. My recommended approach, in 4 phases with one line each
+4. What I need from them (access, decisions, feedback turnaround)
+5. What is explicitly NOT included
+6. Investment — three options: Essential, Recommended, Full
+7. Next step, one sentence
+
+Rules: first person, plain English, no adjectives like "cutting-edge" or "holistic". Do not invent facts that were not in my notes. Where my notes are unclear, write [NEEDS INPUT: question].</pre>
+      <p class="check"><b>Check before sending:</b> does section 1 sound like their problem, or your service? If it sounds like you, rewrite it.</p>
+    </div>
+
+    <div class="prompt">
+      <h3>1.2 — Three-tier pricing</h3>
+      <p class="use">Use when a client says "send me your pricing" and you do not want to guess.</p>
+      <p class="label">Paste this</p>
+      <pre>I am pricing a project for [CLIENT] in India. I want three tiers that make the middle one obvious.
+
+Project: [ONE SENTENCE]
+My normal rate: [RATE]
+Estimated effort: [HOURS OR WEEKS]
+Client's budget signal: [WHAT THEY SAID, OR "unknown"]
+
+Create three tiers:
+- Essential: the minimum that solves the core problem. Price it so it feels slightly uncomfortable but fair.
+- Recommended: Essential + the two things clients always need next. This should be the obvious choice.
+- Full: everything, including [RETAINER / SUPPORT / TRAINING].
+
+For each tier give: a name (2-3 words), what is included (bullets), what is excluded, price in INR, and one line on who it is for.
+Then tell me in one sentence what makes Recommended the obvious pick.</pre>
+      <p class="check"><b>Check:</b> the gap between Essential and Recommended should be about 1.8-2.5x, not 1.2x. If the gap is small, the client picks Essential.</p>
+    </div>
+
+    <div class="prompt">
+      <h3>1.3 — The exclusions table</h3>
+      <p class="use">The single highest-ROI page in any proposal. It prevents scope creep before it starts.</p>
+      <p class="label">Paste this</p>
+      <pre>For a [PROJECT TYPE] project with scope "[SCOPE]", list the things a client typically assumes are included but are not.
+
+Produce a table with two columns: "Included" and "Not included, available as an add-on".
+Give 8-10 rows. Be specific and slightly blunt. Cover revisions, content, meetings, tools, hosting, timelines and approvals.
+
+Then write a 2-sentence paragraph to place under the table that says the add-on route is normal and priced separately, without sounding defensive.</pre>
+      <p class="check"><b>Check:</b> every "not included" item should have a real price or a "quoted separately". Otherwise the table creates an argument later.</p>
+    </div>
+
+    <div class="prompt">
+      <h3>1.4 — Timeline with milestones</h3>
+      <p class="use">Use when the client asks "how long will this take?" and you know the answer is "it depends on you".</p>
+      <p class="label">Paste this</p>
+      <pre>The project has these phases: [LIST PHASES].
+Total working time I control: [DAYS/WEEKS].
+Client-dependent steps: [LIST — e.g. content, approvals, access, feedback].
+
+Build a milestone timeline with columns: Milestone | What I deliver | What I need from you | Working days | Payment trigger.
+Insert realistic client-response buffers (assume 2 working days for small approvals, 5 for content).
+Add a note explaining that dates move day-for-day if client inputs are late.
+End with a one-line "target completion" date if everything lands on time.</pre>
+      <p class="check"><b>Check:</b> at least two payment triggers should be before the final delivery. Never leave 100% payment at the end.</p>
+    </div>
+
+    <div class="prompt">
+      <h3>1.5 — Price objection response</h3>
+      <p class="use">Use when they reply "that's above our budget" and you do not want to instantly discount.</p>
+      <p class="label">Paste this</p>
+      <pre>A client said: "[PASTE THEIR EXACT OBJECTION]"
+
+My price: [PRICE]. My floor: [LOWEST I WILL GO].
+What makes my work different: [2-3 SPECIFIC THINGS].
+
+Write three replies, each under 90 words:
+A) Hold the price, reduce the scope.
+B) Hold the scope, offer a payment plan.
+C) Walk away politely and leave the door open.
+
+Rules: no apologising, no "I completely understand your concern", no emojis. Sound like a professional who has other work. Do not reveal my floor.</pre>
+      <p class="check"><b>Check:</b> option C should be genuinely usable. If you would never send it, the other two have no weight.</p>
+    </div>
+  </section>
+
+  <section id="wf2">
+    <div class="wf-head"><span class="wf-num">WORKFLOW 02</span></div>
+    <h2>Scope Creep Defence</h2>
+    <p class="wf-out">Outcome: a polite, firm script for the exact moment a client asks for "one small thing" that is not in the contract.</p>
+
+    <div class="prompt">
+      <h3>2.1 — The change request email</h3>
+      <p class="use">Use the same day the extra request arrives. Speed is the whole defence.</p>
+      <p class="label">Paste this</p>
+      <pre>A client asked for something outside our agreed scope:
+"[PASTE THEIR MESSAGE]"
+
+Original scope: [SCOPE]. This is not in it because [REASON].
+
+Write a short email that:
+1. Confirms I can do it
+2. States clearly that it is outside the current scope
+3. Gives two options: add-on price of [PRICE] with [NEW DATE], or swap it for [EXISTING DELIVERABLE] at no extra cost
+4. Asks them to reply with a choice
+
+Tone: helpful, not annoyed. Under 120 words. No "as per our agreement" (sounds like a lawyer). End with a question, not a threat.</pre>
+      <p class="check"><b>Check:</b> the email must contain a number. "Let me know if you'd like a quote" is how scope creep survives.</p>
+    </div>
+
+    <div class="prompt">
+      <h3>2.2 — The call script (when they corner you on a call)</h3>
+      <p class="use">Use before the call. Read it twice, then say it in your own words.</p>
+      <p class="label">Paste this</p>
+      <pre>I have a client call in 10 minutes. They will likely ask for extra work without paying.
+Project: [PROJECT]. Scope: [SCOPE]. Relationship: [NEW / GOOD / DIFFICULT].
+
+Give me a 6-line script:
+- Line 1: acknowledge the request in one sentence
+- Line 2: name the boundary without saying "no"
+- Line 3: offer the add-on option with a price
+- Line 4: a pause line if they push ("take your time, I'll send it in writing")
+- Line 5: if they say "just this once", the response
+- Line 6: how to close the call cleanly
+
+Keep every line under 25 words so I can actually say it. No corporate language.</pre>
+      <p class="check"><b>Check:</b> line 2 is the one people fumble. Practise it once out loud before the call.</p>
+    </div>
+
+    <div class="prompt">
+      <h3>2.3 — Revised quote for the extra work</h3>
+      <p class="use">Use when they agree to pay but you need it in writing.</p>
+      <p class="label">Paste this</p>
+      <pre>Write a one-page addendum to an existing project.
+
+Existing project: [ONE LINE]. Original fee: [AMOUNT].
+New work: [LIST THE EXTRA ITEMS].
+Extra effort estimate: [HOURS/DAYS].
+New delivery date impact: [DAYS ADDED].
+
+Include:
+- What is being added (bullets, specific)
+- What is explicitly still not included
+- Additional fee and payment terms (50% upfront)
+- Revised timeline
+- A 3-line acceptance block ("Approved by, Name, Date")
+
+Format it so I can paste it into a Google Doc. Plain English, no legalese.</pre>
+      <p class="check"><b>Check:</b> the acceptance block is not optional. Unapproved addenda are free work.</p>
+    </div>
+
+    <div class="prompt">
+      <h3>2.4 — "This wasn't in scope" — the gentle version</h3>
+      <p class="use">Use with a good long-term client where you want the money without the friction.</p>
+      <p class="label">Paste this</p>
+      <pre>Client: [NAME]. Relationship: long-term, I want to keep them.
+They asked for: [REQUEST].
+Scope said: [WHAT WAS AGREED].
+
+Write a 70-word WhatsApp-style message that:
+- Says yes to helping
+- Mentions the original scope in a neutral, factual way (no blame)
+- Puts a small, clear price on the extra: [PRICE]
+- Keeps it warm
+
+Then write a second version for email, slightly more formal, 100 words.</pre>
+      <p class="check"><b>Check:</b> the WhatsApp version should not need a "sorry". If it does, the relation is already in trouble.</p>
+    </div>
+
+    <div class="prompt">
+      <h3>2.5 — The retainer upgrade pitch</h3>
+      <p class="use">Use when a client keeps asking for small things every week. This is the fix.</p>
+      <p class="label">Paste this</p>
+      <pre>My client keeps sending small requests — roughly [N] per month, about [HOURS] hours.
+My project rate is [RATE]. I want to move them to a monthly retainer.
+
+Design a retainer:
+- Monthly fee
+- Included hours or deliverables
+- Rollover rule (use it or lose it, or cap the rollover)
+- Response time commitment
+- Rate for extra work beyond the retainer
+- 3-month minimum
+
+Then write the email proposing it, framed as a benefit to them (predictable cost, faster response), not as a way for me to earn more. Under 150 words.</pre>
+      <p class="check"><b>Check:</b> the retainer fee should be at least 1.3x their average monthly spend. Otherwise you have given away your flexibility for free.</p>
+    </div>
+  </section>

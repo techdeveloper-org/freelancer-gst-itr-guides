@@ -11,9 +11,9 @@
 | **Format** | Annual edition, year in the title, English first |
 | **Status** | **Re-scoped 2026-12-08:** ship the **decision tool first**, book second. Free CA-authored guides already explain the rules; the paid product must produce the reader's specific answer and execute it. |
 
-> **Status note (2026-12-08).** The "plain-language gap" argument is weaker than scored. Multiple CA-authored guides are already free and current — SCA (reviewed 3 Dec 2026), Bharat Quantum Prospera (10 Oct 2026), Tax Garden (11 Sep 2026), GST Consultancy (6 May 2026). **Demand is proven** (professionals invest heavily in this content); **explanation is not scarce**. The product therefore moves from *book* → **decision checker + toolkit + optional review**, which is where the margin was always claimed to be. See [`validation/phase0-web-revalidation-2026-12.md` §3](https://github.com/techdeveloper-org/AI-Ebooks-India/tree/main/validation/phase0-web-revalidation-2026-12.md#3-evidence--the-freelancer-tax-gap-is-a-quality-gap-not-a-presence-gap).
+> **Status note (2026-12-08).** The "plain-language gap" argument is weaker than scored. Multiple CA-authored guides are already free and current — SCA (reviewed 3 Dec 2026), Bharat Quantum Prospera (10 Oct 2026), Tax Garden (11 Sep 2026), GST Consultancy (6 May 2026). **Demand is proven** (professionals invest heavily in this content); **explanation is not scarce**. The product therefore moves from *book* → **decision checker + toolkit + optional review**, which is where the margin was always claimed to be. See [`validation/phase0-web-revalidation-2026-12.md` §3](research/phase0-web-revalidation-2026-12.md#3-evidence--the-freelancer-tax-gap-is-a-quality-gap-not-a-presence-gap).
 
-> Evidence tags: **[S]** sourced · **[D]** directional · **[A]** our assumption. See the [playbook legend](https://github.com/techdeveloper-org/AI-Ebooks-India/blob/main/README.md#2-evidence-legend-read-this-before-trusting-any-number).
+> Evidence tags: **[S]** sourced · **[D]** directional · **[A]** our assumption. See the [playbook legend](README.md.
 
 ---
 
@@ -330,4 +330,4 @@ flowchart LR
 
 ---
 
-*Related: [Playbook README](https://github.com/techdeveloper-org/AI-Ebooks-India/blob/main/README.md) · [01 — Scheme Guides](01-government-scheme-citizen-guides.md) · [SaaS 01 — GST Notice Copilot](../../AI-SaaS-India/services/01-gst-notice-compliance-copilot.md)*
+*Related: [Playbook README](README.md · [01 — Scheme Guides](01-government-scheme-citizen-guides.md) · [SaaS 01 — GST Notice Copilot](../../AI-SaaS-India/services/01-gst-notice-compliance-copilot.md)*
