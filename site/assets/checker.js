@@ -31,7 +31,7 @@
       {v:"yes", t:"Yes"},
       {v:"no", t:"No"}
     ]},
-    {id:"otherIncome", sect:"Money", title:"Do you have any of these in the same year?", note:"Capital gains, crypto, more than one house property, lottery or gambling income.", opts:[
+    {id:"otherIncome", sect:"Money", title:"Do you have any of these in the same year?", note:"Short-term capital gains, long-term gains above ₹1.25 lakh, crypto, more than two house properties, lottery or gambling income.", opts:[
       {v:"yes", t:"Yes, at least one"},
       {v:"no", t:"No"}
     ]},
@@ -109,12 +109,12 @@
     if (a.resident === "no") {
       out.push({k:"ITR form", tone:"amber", h:"Likely ITR-2 or ITR-3", p:"Residency and foreign-asset rules decide this. Do not file ITR-4 as a non-resident without advice."});
     } else if (itr4) {
-      out.push({k:"ITR form", tone:"green", h:"File ITR-4 (Sugam)", p:"You are using presumptive taxation, have no foreign assets and no capital gains or crypto. ITR-4 is the shorter form."});
+      out.push({k:"ITR form", tone:"green", h:"File ITR-4 (Sugam)", p:"You are using presumptive taxation, have no foreign assets, and no short-term gains, larger gains or crypto. ITR-4 is the shorter form — assuming total income is within ₹50 lakh and you are not a director or a holder of unlisted shares."});
     } else {
       var why = [];
       if (!ada) why.push("your scheme is not 44ADA");
       if (foreignAssets) why.push("you hold foreign assets (Schedule FA)");
-      if (a.otherIncome === "yes") why.push("you have capital gains, crypto or another property");
+      if (a.otherIncome === "yes") why.push("you have short-term gains, gains above the ₹1.25 lakh limit, crypto or another special income");
       out.push({k:"ITR form", tone:"amber", h:"File ITR-3", p:"ITR-3 is required because " + (why.join("; ") || "your situation needs the full business schedule") + ". This form is longer, but it is the correct one."});
     }
 
@@ -127,7 +127,7 @@
       out.push({k:"Watch out", tone:"red", h:"Foreign assets must be disclosed", p:"A Payoneer, Wise or PayPal balance abroad, foreign shares or ESOPs can trigger Schedule FA in ITR-3. Non-disclosure is treated seriously under the Black Money Act. Do not skip this."});
     }
     if (a.otherIncome === "yes") {
-      out.push({k:"Watch out", tone:"red", h:"Capital gains and crypto need their own schedules", p:"These cannot be reported in ITR-4. Keep broker statements and crypto exchange reports, and file ITR-3."});
+      out.push({k:"Watch out", tone:"red", h:"Short-term gains, larger gains and crypto need their own schedules", p:"ITR-4 allows only long-term gains under section 112A up to ₹1.25 lakh. Anything beyond that, including short-term gains and crypto, needs ITR-3. Keep broker statements and exchange reports."});
     }
 
     var docs = ["PAN and Aadhaar","Bank statements for the full year","All invoices raised (month-wise)","Expense proofs: laptop, internet, software, coworking","Form 26AS and AIS from the e-filing portal","TDS certificates (Form 16A) from clients"];
