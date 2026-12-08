@@ -1,6 +1,6 @@
 # Launch Copy — Freelancer Tax Check
 
-Replace `[LINK]` with the live checker URL and `[YOUR NAME]` where needed.
+Replace `https://freelancer-tax-check.sandboxes.club` with the live checker URL and `[YOUR NAME]` where needed.
 Rule: one CTA per post. Link goes in the first comment on LinkedIn.
 
 ---
@@ -25,7 +25,7 @@ It is free, it takes two minutes, and it shows its sources with dates. It is not
 
 If you have ever typed "GST for freelancers India" at 1am, this is for you.
 
-[LINK] — first comment.
+https://freelancer-tax-check.sandboxes.club — first comment.
 
 If it gets one thing wrong for your situation, tell me. I would rather fix it than defend it.
 
@@ -94,7 +94,7 @@ I turned this into a free 2-minute checker. Nine questions, one answer, sources 
 
 No signup to see the result.
 
-[LINK]
+https://freelancer-tax-check.sandboxes.club
 
 It is educational, not advice. If your situation is messy, it tells you to see a CA.
 
@@ -117,7 +117,7 @@ Two other things people miss:
 
 I built a free checker that asks nine questions and gives you your path, with sources. Not tax advice — it tells you when to see a CA.
 
-[LINK]
+https://freelancer-tax-check.sandboxes.club
 
 Happy to answer specific questions in the comments. If something in the checker is wrong for your case, say so and I will fix it.
 
@@ -127,7 +127,7 @@ Happy to answer specific questions in the comments. If something in the checker 
 
 Short version, no formatting:
 
-> Made a free 2-min tool for freelancers — answers whether GST registration applies to you, whether 44ADA fits your profession, and which ITR form you need. Shows sources with dates. Not advice, just the decision path: [LINK]
+> Made a free 2-min tool for freelancers — answers whether GST registration applies to you, whether 44ADA fits your profession, and which ITR form you need. Shows sources with dates. Not advice, just the decision path: https://freelancer-tax-check.sandboxes.club
 
 ---
 
@@ -137,7 +137,7 @@ Short version, no formatting:
 
 Send the link **only after they say yes.** Then:
 
-> Here you go: [LINK]. If your situation is unusual it will tell you to see a CA — that is deliberate. Tell me what it gets wrong for you.
+> Here you go: https://freelancer-tax-check.sandboxes.club. If your situation is unusual it will tell you to see a CA — that is deliberate. Tell me what it gets wrong for you.
 
 ---
 
@@ -147,7 +147,7 @@ Send the link **only after they say yes.** Then:
 >
 > The most common result so far: people below ₹20 lakh who registered for GST voluntarily and did not need to. The second most common: designers who assumed 44ADA applied to them.
 >
-> If you have not run it yet: [LINK]
+> If you have not run it yet: https://freelancer-tax-check.sandboxes.club
 
 Only post this if the numbers are real. Never invent them.
 
@@ -161,7 +161,7 @@ Only post this if the numbers are real. Never invent them.
 >
 > It is for freelancers who want to stop reconstructing the same paperwork every year. Not advice, and not a replacement for a CA — it is the folder you hand the CA.
 >
-> [LINK]
+> https://freelancer-tax-check.sandboxes.club
 
 ---
 

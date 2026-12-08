@@ -7,7 +7,7 @@
     },
     "orders": {
       "rule": "private-inbox",
-      "fields": ["name", "email", "phone", "gstin", "answers", "product", "price"]
+      "fields": ["name", "email", "phone", "gstin", "answers", "product", "price", "utr", "status"]
     }
   }
 }

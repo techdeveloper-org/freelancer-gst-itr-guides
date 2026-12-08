@@ -1,0 +1,4 @@
+Date,Vendor,Category,Description,Amount,GST,Payment method,Receipt,Business use %
+2026-04-02,Example Software,Software,Annual design tool subscription,11800,1800,Card,receipts/2026-04-02-software.pdf,100
+2026-04-05,Example ISP,Internet,Monthly broadband,999,152,UPI,receipts/2026-04-05-isp.pdf,80
+2026-04-10,Example Coworking,Coworking,Hot desk for April,7000,1260,Bank,receipts/2026-04-10-cowork.pdf,100
