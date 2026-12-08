@@ -90,4 +90,4 @@ Additional logic changes:
 
 Files changed: `site/assets/checker.js`, `site/checker.html`, `site/index.html`, `site/guides.html`, `site/about.html`.
 
-Still missing, and worth adding next: a dedicated **TDS u/s 194J and 26AS reconciliation** guide. It is referenced in the result and checklist but has no page of its own.
+~~Still missing: a dedicated TDS u/s 194J and 26AS reconciliation guide.~~ **Added 2026-12-08** at `site/tds-reconciliation.html`, with 194J rates (10% professional / 2% technical), the ₹50,000 threshold, 194C classification, 206AA, Form 16A and the 26AS/AIS reconciliation steps, plus FAQPage and BreadcrumbList schema. Linked from the home page, the guides hub, the advance-tax guide and the sitemap.
