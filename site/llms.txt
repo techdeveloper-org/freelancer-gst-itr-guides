@@ -15,6 +15,7 @@ Verified: December 2026
 - [ITR-4 vs ITR-3](https://freelancer-tax-check.sandboxes.club/itr-4-vs-itr-3.html): Four conditions that force ITR-3 — foreign assets, capital gains, crypto and the income ceiling.
 - [LUT for export of services](https://freelancer-tax-check.sandboxes.club/lut-export-of-services.html): Invoicing foreign clients without IGST, the LUT filing, and the records that survive a review.
 - [Advance tax](https://freelancer-tax-check.sandboxes.club/advance-tax-for-freelancers.html): The four dates, the single 15 March rule for 44ADA taxpayers, and how to estimate.
+- [TDS and 26AS reconciliation](https://freelancer-tax-check.sandboxes.club/tds-reconciliation.html): Section 194J, the ₹50,000 threshold, Form 16A and how to fix a missing TDS entry.
 - [Document checklist](https://freelancer-tax-check.sandboxes.club/checklist.html): Printable list by situation.
 - [Toolkit](https://freelancer-tax-check.sandboxes.club/toolkit.html): Paid AY 2026–27 toolkit with decision tables, invoice formats, document vault, expense tracker and CA emails.
 - [About and methodology](https://freelancer-tax-check.sandboxes.club/about.html): Who builds it, how rules are verified, and how to report a correction.
