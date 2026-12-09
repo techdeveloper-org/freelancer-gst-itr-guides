@@ -85,11 +85,11 @@
     // Out of scope: not a resident individual
     if (a.resident !== "yes") {
       var why = a.resident === "nri"
-        ? "A non-resident or recently returned individual usually needs ITR-2 or ITR-3, and the foreign-asset rules apply."
-        : "An HUF, firm, LLP or company files ITR-5 or ITR-6, not ITR-4.";
+        ? "A non-resident, or someone who returned recently, usually files ITR-2 or ITR-3. The foreign-asset rules apply too."
+        : "An HUF, firm, LLP or company files ITR-5 or ITR-6. ITR-4 is only for individuals.";
       return {cards:[
-        {k:"Out of scope", tone:"amber", h:"This tool covers resident individuals only", p: why + " Use this result as a checklist, then speak to a CA before filing."},
-        {k:"Next step", tone:"green", h:"Confirm the form with a CA", p:"The rest of this checker assumes a resident individual. Your form, schedules and audit position depend on the entity and your residency."}
+        {k:"Out of scope", tone:"amber", h:"This one is outside the tool", p: why + " Use the result below as a checklist, then talk to a CA before you file."},
+        {k:"Next step", tone:"green", h:"Get the form confirmed", p:"Everything else here assumes a resident individual. Your form, your schedules and whether you need an audit all depend on the entity and on your residency."}
       ], docs:["PAN and Aadhaar","Constitutional, partnership or incorporation documents","Bank statements for the year","All invoices and receipts","Form 26AS and AIS"]};
     }
 
@@ -106,69 +106,69 @@
     // GST
     if (gst) {
       var gstWhy = a.gstReg === "ecommerce"
-        ? "You sell through an e-commerce operator, which can make registration compulsory even below ₹20 lakh. Confirm the notified exceptions for your platform."
-        : "Your receipts are above the ₹20 lakh services threshold. Register before your next invoice.";
-      out.push({k:"GST", tone:"green", h:"Registration is mandatory", p: gstWhy + " If you export services, file a LUT so you can invoice foreign clients without charging IGST."});
+        ? "Selling through an e-commerce operator can force registration even below ₹20 lakh. Check which notified exceptions apply to your platform before you assume you are covered."
+        : "Your receipts are past the ₹20 lakh services threshold. Register before you raise the next invoice, not after.";
+      out.push({k:"GST", tone:"green", h:"Registration is mandatory", p: gstWhy + " If you also export services, file a LUT so you can bill foreign clients without charging IGST."});
     } else {
-      out.push({k:"GST", tone:"green", h:"Registration is not mandatory", p:"You are below the ₹20 lakh services threshold. Register voluntarily only if you have significant input costs, or B2B clients who insist on a GST invoice for input credit."});
+      out.push({k:"GST", tone:"green", h:"Registration is not mandatory", p:"You are under the ₹20 lakh services threshold. Register voluntarily only if you carry real input GST, or if B2B clients insist on a GST invoice before they pay you."});
     }
 
     // Exports
     if (a.foreign === "yes") {
       if (a.gstReg === "registered") {
-        out.push({k:"Exports", tone:"green", h:"File a LUT before your next foreign invoice", p:"Export of services is zero-rated. A Letter of Undertaking lets you bill without IGST, so you do not have to pay first and claim a refund."});
+        out.push({k:"Exports", tone:"green", h:"File a LUT before the next foreign invoice", p:"Export of services is zero-rated. A Letter of Undertaking lets you bill without IGST, so you keep the money instead of paying it first and waiting for a refund."});
       } else if (gst) {
-        out.push({k:"Exports", tone:"amber", h:"Register for GST, then file a LUT", p:"Above the threshold you must register. Once registered, a LUT lets you invoice foreign clients without charging IGST instead of paying first and claiming a refund."});
+        out.push({k:"Exports", tone:"amber", h:"Register first, then file the LUT", p:"Above the threshold, registration is not optional. Once you have the number, a LUT lets you invoice foreign clients without IGST."});
       } else {
-        out.push({k:"Exports", tone:"green", h:"Below the threshold: keep FIRA/FIRC", p:"You do not charge GST below the threshold, but keep bank remittance advice (FIRA/FIRC) and the contract for every foreign client. These are the first documents a CA or the department asks for."});
+        out.push({k:"Exports", tone:"green", h:"Under the threshold: keep the FIRA/FIRC", p:"No GST below the threshold, but keep the bank remittance advice and the contract for every foreign client. Those are the first two documents anyone asks to see."});
       }
     }
 
     // Income tax scheme
     if (ada) {
-      out.push({k:"Income tax scheme", tone:"green", h:"Section 44ADA presumptive taxation fits you", p:"Declare 50% of gross receipts as income. With receipts up to ₹" + (cashOk?"75":"50") + " lakh, you do not need to maintain books or get an audit. Your ceiling is ₹" + adaLimit + " lakh because your cash receipts are " + (cashOk?"within 5%":"5% or more") + "."});
+      out.push({k:"Income tax scheme", tone:"green", h:"44ADA fits your situation", p:"Declare half of gross receipts as income and skip both the books and the audit. Your ceiling is ₹" + adaLimit + " lakh because your cash receipts are " + (cashOk?"within 5%":"5% or more") + " of the total."});
     } else if (!eligibleProf) {
-      out.push({k:"Income tax scheme", tone:"amber", h:"44ADA does not formally cover your profession", p:"44ADA applies to a fixed list: legal, medical, engineering, architecture, accountancy, technical consultancy, interior decoration, authorised representative, film artist, company secretary and information technology. If your work is treated as a business rather than a profession, section 44AD may apply instead — it has its own limits and a five-year lock-in on opting out. Confirm the classification with a CA."});
+      out.push({k:"Income tax scheme", tone:"amber", h:"44ADA probably does not cover your work", p:"The section names a fixed list: legal, medical, engineering, architecture, accountancy, technical consultancy, interior decoration, authorised representative, film artist, company secretary and information technology. Work outside that list is usually business income, which points to 44AD instead. It has its own limits and a five-year lock-out if you opt out. One conversation with a CA settles the classification."});
     } else {
-      out.push({k:"Income tax scheme", tone:"amber", h:"44ADA is not available at your receipts level", p:"Your gross receipts exceed the ₹" + adaLimit + " lakh ceiling for 44ADA (the ceiling depends on your cash share). You will need regular books of accounts and ITR-3, and an audit may apply above the turnover threshold. Get a CA involved this year."});
+      out.push({k:"Income tax scheme", tone:"amber", h:"44ADA is out at this level", p:"Gross receipts are past the ₹" + adaLimit + " lakh ceiling, and that ceiling already accounts for your cash share. You are on regular books and ITR-3, with a possible audit above the turnover threshold. Worth hiring help this year rather than next."});
     }
 
     // Expenses vs deemed profit
     if (a.expenses === "actual" && ada) {
-      out.push({k:"Compare before you choose", tone:"amber", h:"Your expenses may beat the 50% deemed profit", p:"44ADA taxes 50% of receipts whether you spend it or not. If your real expenses are clearly above 50%, regular books may produce a lower taxable income. Run both numbers with a CA before opting in."});
+      out.push({k:"Compare before you choose", tone:"amber", h:"Your expenses might beat the deemed profit", p:"44ADA taxes half your receipts whether you spend it or not. If real expenses are clearly above 50%, regular books can produce a lower taxable income. Run both numbers before you opt in."});
     }
 
     // ITR form
     if (itr4) {
-      out.push({k:"ITR form", tone:"green", h:"File ITR-4 (Sugam)", p:"You are using presumptive taxation, have no foreign assets, no short-term or large gains, no crypto and no other disqualifier. ITR-4 is the shorter form — assuming total income is within ₹50 lakh."});
+      out.push({k:"ITR form", tone:"green", h:"File ITR-4 (Sugam)", p:"Presumptive scheme, no foreign assets, no short-term or large gains, no crypto, no other disqualifier. ITR-4 is the short one, and it is available as long as total income stays under ₹50 lakh."});
     } else {
       var whyItr = [];
-      if (!ada) whyItr.push("your scheme is not 44ADA");
-      if (foreignAssets) whyItr.push("you hold foreign assets (Schedule FA)");
+      if (!ada) whyItr.push("you are not on 44ADA");
+      if (foreignAssets) whyItr.push("you hold foreign assets that need Schedule FA");
       if (a.otherIncome === "yes") whyItr.push("you have short-term gains, gains above ₹1.25 lakh, crypto or another special income");
-      if (blocked) whyItr.push("you meet an ITR-4 exclusion (director, unlisted shares, deferred ESOP, agricultural income above ₹5,000 or income above ₹50 lakh)");
-      out.push({k:"ITR form", tone:"amber", h:"File ITR-3", p:"ITR-3 is required because " + (whyItr.join("; ") || "your situation needs the full business schedule") + ". This form is longer, but it is the correct one."});
+      if (blocked) whyItr.push("one of the ITR-4 exclusions applies to you");
+      out.push({k:"ITR form", tone:"amber", h:"File ITR-3", p:"Because " + (whyItr.join("; ") || "your situation needs the full business schedule") + ". Longer form, more schedules, and the right one for you."});
     }
 
     // Advance tax
     if (ada) {
-      out.push({k:"Advance tax", tone:"amber", h:"Pay by 15 March in one instalment", p:"Presumptive taxpayers under 44ADA generally pay the whole advance tax in one instalment by 15 March, not in four. Clients should deduct TDS under section 194J; reconcile it against Form 26AS and AIS before you file."});
+      out.push({k:"Advance tax", tone:"amber", h:"One instalment, 15 March", p:"On 44ADA the whole advance tax is generally due in a single payment by 15 March. No June, September or December dates. Clients should be deducting TDS under 194J, so reconcile 26AS and AIS before you file."});
     } else {
-      out.push({k:"Advance tax", tone:"amber", h:"Pay in four instalments if your liability crosses ₹10,000", p:"15 June 15%, 15 September 45%, 15 December 75%, 15 March 100%. Clients should deduct TDS under section 194J; reconcile it against Form 26AS and AIS before you file."});
+      out.push({k:"Advance tax", tone:"amber", h:"Four instalments once liability crosses ₹10,000", p:"15 June 15%, 15 September 45%, 15 December 75%, 15 March 100%. Clients should be deducting TDS under 194J, so reconcile 26AS and AIS before you file."});
     }
 
     // Red flags
     if (r > 75) {
-      out.push({k:"Watch out", tone:"red", h:"Above ₹75 lakh, the presumptive route closes", p:"You need regular books, ITR-3, and likely an audit. This is the year to hire a CA rather than file yourself."});
+      out.push({k:"Watch out", tone:"red", h:"Past ₹75 lakh, the presumptive route closes", p:"Regular books, ITR-3, and probably an audit. This is the year to pay someone rather than file it yourself."});
     }
     if (foreignAssets) {
-      out.push({k:"Watch out", tone:"red", h:"Foreign assets must be disclosed", p:"A Payoneer, Wise or PayPal balance abroad, foreign shares or ESOPs can trigger Schedule FA in ITR-3. Non-disclosure is treated seriously under the Black Money Act. Do not skip this."});
+      out.push({k:"Watch out", tone:"red", h:"Foreign assets have to be disclosed", p:"A Payoneer, Wise or PayPal balance, foreign shares or ESOPs can pull Schedule FA into your return. Non-disclosure is treated seriously under the Black Money Act. This is not a section to skim."});
     }
     if (a.otherIncome === "yes") {
-      out.push({k:"Watch out", tone:"red", h:"Short-term gains, larger gains and crypto need their own schedules", p:"ITR-4 allows only long-term gains under section 112A up to ₹1.25 lakh. Anything beyond that, including short-term gains and crypto, needs ITR-3. Keep broker statements and exchange reports."});
+      out.push({k:"Watch out", tone:"red", h:"Gains and crypto need their own schedules", p:"ITR-4 allows long-term gains under 112A up to ₹1.25 lakh. Anything past that, short-term gains included, plus crypto, needs ITR-3. Keep the broker statement and the exchange reports."});
     }
     if (blocked) {
-      out.push({k:"Watch out", tone:"red", h:"ITR-4 is not available to you", p:"A director position, unlisted shares, deferred ESOP tax, agricultural income above ₹5,000 or total income above ₹50 lakh takes you outside ITR-4. File ITR-3 and get the specific schedule reviewed."});
+      out.push({k:"Watch out", tone:"red", h:"ITR-4 is closed to you", p:"A directorship, unlisted shares, deferred ESOP tax, agricultural income above ₹5,000 or total income above ₹50 lakh puts you outside ITR-4. File ITR-3 and have the relevant schedule checked."});
     }
 
     // Documents
@@ -227,7 +227,7 @@
         if ($("emailDone")) $("emailDone").style.display = "block";
         f.reset();
       } catch (err) {
-        msg.textContent = "Could not save that. Email hello@example.com and I'll send it manually.";
+        msg.textContent = "Could not save that. Try again in a moment.";
       }
     });
   }
