@@ -97,14 +97,20 @@
     var cashOk = a.cash === "under5";
     var adaLimit = cashOk ? 75 : 50;
     var eligibleProf = (a.profession === "it" || a.profession === "licensed" || a.profession === "technical");
+    var adaLimit2 = cashOk ? 300 : 200;
+    var adLimitCr = cashOk ? "3" : "2";
     var ada = eligibleProf && r <= adaLimit;
+    var ad = !eligibleProf && r <= adaLimit2;
+    var presumptive = ada || ad;
     var foreignAssets = a.foreignAssets === "yes";
     var blocked = a.disqualifiers === "yes";
-    var itr4 = ada && !foreignAssets && a.otherIncome !== "yes" && !blocked;
+    var itr4 = presumptive && !foreignAssets && a.otherIncome !== "yes" && !blocked;
     var gst = r > 20 || a.gstReg === "ecommerce";
 
     // GST
-    if (gst) {
+    if (a.gstReg === "registered") {
+      out.push({k:"GST", tone:"green", h:"You are already registered", p:"Nothing to decide here. File even in months with no sales, because a missing nil return creates a fee and can block the next one." + (a.foreign === "yes" ? " Keep your LUT current for the year so exports stay zero-rated." : "")});
+    } else if (gst) {
       var gstWhy = a.gstReg === "ecommerce"
         ? "Selling through an e-commerce operator can force registration even below ₹20 lakh. Check which notified exceptions apply to your platform before you assume you are covered."
         : "Your receipts are past the ₹20 lakh services threshold. Register before you raise the next invoice, not after.";
@@ -127,8 +133,10 @@
     // Income tax scheme
     if (ada) {
       out.push({k:"Income tax scheme", tone:"green", h:"44ADA fits your situation", p:"Declare half of gross receipts as income and skip both the books and the audit. Your ceiling is ₹" + adaLimit + " lakh because your cash receipts are " + (cashOk?"within 5%":"5% or more") + " of the total."});
+    } else if (ad) {
+      out.push({k:"Income tax scheme", tone:"green", h:"Section 44AD fits you", p:"44ADA is a list of professions and yours is not on it. Treated as business income, 44AD lets you declare 6% of digital receipts or 8% of cash as profit, with a ceiling of ₹" + adLimitCr + " crore. Declare below that minimum in any year and you are locked out of 44AD for the next five."});
     } else if (!eligibleProf) {
-      out.push({k:"Income tax scheme", tone:"amber", h:"44ADA probably does not cover your work", p:"The section names a fixed list: legal, medical, engineering, architecture, accountancy, technical consultancy, interior decoration, authorised representative, film artist, company secretary and information technology. Work outside that list is usually business income, which points to 44AD instead. It has its own limits and a five-year lock-out if you opt out. One conversation with a CA settles the classification."});
+      out.push({k:"Income tax scheme", tone:"amber", h:"Neither presumptive section covers you at this turnover", p:"Your work is outside the 44ADA profession list, and receipts are past the 44AD ceiling of ₹" + adLimitCr + " crore. That means regular books and ITR-3. Get the classification and the audit question reviewed before you start keeping books, because the format matters."});
     } else {
       out.push({k:"Income tax scheme", tone:"amber", h:"44ADA is out at this level", p:"Gross receipts are past the ₹" + adaLimit + " lakh ceiling, and that ceiling already accounts for your cash share. You are on regular books and ITR-3, with a possible audit above the turnover threshold. Worth hiring help this year rather than next."});
     }
@@ -143,7 +151,7 @@
       out.push({k:"ITR form", tone:"green", h:"File ITR-4 (Sugam)", p:"Presumptive scheme, no foreign assets, no short-term or large gains, no crypto, no other disqualifier. ITR-4 is the short one, and it is available as long as total income stays under ₹50 lakh."});
     } else {
       var whyItr = [];
-      if (!ada) whyItr.push("you are not on 44ADA");
+      if (!presumptive) whyItr.push("you are not on a presumptive scheme");
       if (foreignAssets) whyItr.push("you hold foreign assets that need Schedule FA");
       if (a.otherIncome === "yes") whyItr.push("you have short-term gains, gains above ₹1.25 lakh, crypto or another special income");
       if (blocked) whyItr.push("one of the ITR-4 exclusions applies to you");
@@ -158,8 +166,8 @@
     }
 
     // Red flags
-    if (r > 75) {
-      out.push({k:"Watch out", tone:"red", h:"Past ₹75 lakh, the presumptive route closes", p:"Regular books, ITR-3, and probably an audit. This is the year to pay someone rather than file it yourself."});
+    if (eligibleProf && r > adaLimit) {
+      out.push({k:"Watch out", tone:"red", h:"Past the 44ADA ceiling", p:"Above ₹75 lakh, or ₹50 lakh where cash is over 5%, 44ADA stops applying. That means regular books, ITR-3, and probably an audit. Worth paying someone this year rather than filing it yourself."});
     }
     if (foreignAssets) {
       out.push({k:"Watch out", tone:"red", h:"Foreign assets have to be disclosed", p:"A Payoneer, Wise or PayPal balance, foreign shares or ESOPs can pull Schedule FA into your return. Non-disclosure is treated seriously under the Black Money Act. This is not a section to skim."});
